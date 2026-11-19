@@ -11,7 +11,7 @@ const Sequelize = require('sequelize')
 const connection = require('./database')
 
 
-// definindo nosso model:
+// definindo nosso model(criando uma tabela chamada perguntas com os campos: titulo e descricao):
 const Pergunta = connection.define('perguntas',{
     titulo:{
         type: Sequelize.STRING,
@@ -27,5 +27,5 @@ Pergunta.sync({force: false}).then(() => {
     console.log('Tabela criada')  // o console.log é dispensavel
 })
 
-
+// exportaldo o modulo
 module.exports = Pergunta

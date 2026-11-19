@@ -25,7 +25,9 @@ app.use(express.static('public'))
 
 // rotas
 app.get('/',function(req,res){
-    Pergunta.findAll({raw:true}).then(perguntas => { // equivalente ao select * from perguntas
+    Pergunta.findAll({raw:true,order:[
+        ['id','desc']   // order e os parametros id e desc ordena as perguntas na forma decrescente de id
+    ]}).then(perguntas => { // equivalente ao select * from perguntas
         res.render('index',{
             perguntas: perguntas
         })

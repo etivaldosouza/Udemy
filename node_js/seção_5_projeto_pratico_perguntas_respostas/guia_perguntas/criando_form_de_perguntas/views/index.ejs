@@ -22,14 +22,23 @@ Para o seu Bootstrap 5.3.8, basta:
 </p>
 
 <div class="container">
-    <ol>       
-        <% perguntas.forEach(pergunta => { %>       
-            <li></li>
-            <p>Título:<%= pergunta.titulo%></p>
-            <p>Descrição:<%= pergunta.descricao %></p><br>
+        <hr>
+        <h1>Perguntas</h1>
+        <hr>
+        <a href="/perguntar" class="btn btn-primary">Perguntar</a>
+        <hr>
+        <% perguntas.forEach(pergunta => { %> 
+            <br>      
+            <div class="card">
+                <div class="card-body">
+                    <h3><%= pergunta.titulo%></h3>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-primary">Responder</button>
+                </div>
+            </div>
         
         <%}) %>;
-    </ol>
     
 </div>
 
