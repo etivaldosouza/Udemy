@@ -23,6 +23,7 @@ const Pergunta = connection.define('perguntas',{
     }
 })
 
+// criando a tabela caso ela nao exista(force: false)
 Pergunta.sync({force: false}).then(() => {
     console.log('Tabela criada')  // o console.log é dispensavel
 })
