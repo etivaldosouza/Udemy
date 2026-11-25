@@ -3,6 +3,7 @@ const app = express(); // iniciando o express e passando essa inicial. a var app
 const bodyParser = require("body-parser");
 const connection = require("./database/database"); // caminho completo pois ñ o arquivo ñ está na mesma pasta
 const Pergunta = require("./database/Pergunta");
+const Resposta = require("./database/Resposta")
 
 // testando database
 connection
@@ -30,7 +31,7 @@ app.get("/", function (req, res) {
         raw: true,
         order: [
             //Pergunta.findAll = select * from perguntas
-            ["id", "desc"], // order e os parametros id e desc ordena as perguntas na forma decrescente de id
+            ["id", "desc"], // order e os parametros id e desc ordena as perguntas na forma decrescente de id(no bco a ultima pergunta tem o id maior)
         ],
     }).then((perguntas) => {
         // equivalente ao select * from perguntas
@@ -57,14 +58,15 @@ app.post("/salvarpergunta", function (req, res) {
         descricao: descricao,
     }).then(() => {
         // aqui eu estou redirecionando o usuario p/ pag. principal após enviar a pergunta
-        res.redirect("/");
+        res.render('sucesso')
+             
     });
 });
 
 
 //rota para pagina de uma pergunta especifica  pegando id do bco como parâmetro
 app.get("/pergunta/:id", (req, res) => {
-    var id = req.params.id; // nr digitado no parametro  
+    var id = req.params.id; // pega o nr digitado no parametro  
     Pergunta.findOne({   // findOne(busca um dado do banco(pergunta))
         where: { id: id }, // onde id do params == id da pergunta do banco
     }).then(perguntaSelec => { // variavel criada p/ armazenar a pegunta do id informado

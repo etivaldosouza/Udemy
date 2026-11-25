@@ -20,6 +20,12 @@ body{
     
 }
 
+.alert{
+    max-width: 400px;
+    margin: auto;
+}
+
+
 
 /*
 2. Entendendo cada propriedade:

@@ -6,7 +6,15 @@
         <h1><%= perguntaSelec1.titulo  %></h1>
         <p><%= perguntaSelec1.descricao  %></p>
         <hr>
+        <form action="">
+            <h3>Responda</h3>
+            <label for="">Resposta:</label>
+            <textarea name="corpo" id="" placeholder="Digite sua resposta" class="form-control"></textarea><br>
+            <input type="hidden" name="pergunta" value="<%= perguntaSelec1.id %>">
+            <a href=""><button type="submit" class="btn btn-primary">Responder</button></a>
+        </form>
+        
     </div>
-    
+    <!--hidden = esconder o input -->
 </body>
 <%- include('partials/footer.ejs'); %>
