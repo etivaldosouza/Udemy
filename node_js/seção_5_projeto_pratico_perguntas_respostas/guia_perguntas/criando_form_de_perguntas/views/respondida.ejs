@@ -1,0 +1,17 @@
+<%- include('partials/header.ejs'); %>
+
+<body>
+    <%-include('partials/navbar.ejs')  %>
+
+    <div class="container mt-5">
+        <div class="alert alert-success text-center">
+            <h3>Resposta enviada com sucesso!</h3>
+        </div>
+    </div>
+    <div class="card-footer">
+        <a href="/pergunta/<%= perguntaId %>" >
+            voltar para pergunta
+        </a> 
+    </div>
+</body>
+<%- include('partials/footer.ejs'); %>

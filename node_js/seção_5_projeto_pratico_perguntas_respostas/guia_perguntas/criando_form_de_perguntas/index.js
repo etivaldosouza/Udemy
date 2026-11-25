@@ -80,6 +80,24 @@ app.get("/pergunta/:id", (req, res) => {
     });
 });
 
+
+// rota para resposta
+app.post('/responder',(req,res) => {
+    var corpo = req.body.corpo
+    var perguntaId = req.body.pergunta
+
+    //salva resposta no banco
+    Resposta.create({
+        corpo: corpo,
+        perguntaId: perguntaId
+    }).then(() => {  //
+        res.render('respondida',{
+            perguntaId:perguntaId
+        })
+    })
+})
+
+
 app.listen(8080, () => {
     console.log("App rodando na porta 8080!");
 });
