@@ -71,9 +71,16 @@ app.get("/pergunta/:id", (req, res) => {
         where: { id: id }, // onde id do params == id da pergunta do banco
     }).then(perguntaSelec => { // variavel criada p/ armazenar a pegunta do id informado
         if(perguntaSelec != undefined) { // achou pergunta
-            res.render('pergunta',{ // exibe pagina pergunta(view pergunta.ejs)
-                perguntaSelec1: perguntaSelec  // perguntaSelec1: var criada p/armazenar perguntaSelec p/ ser usada na view pergunta.ejs
-            }) 
+           
+            Resposta.findAll({
+                where: {perguntaId: perguntaSelec.id}, // id da resposta igual o id da pagina  
+                order:[['id','desc']]
+            }).then(respostas =>{
+                    res.render('pergunta',{ // exibe pagina pergunta(view pergunta.ejs)
+                    perguntaSelec1: perguntaSelec,  // perguntaSelec1: var criada p/armazenar perguntaSelec p/ ser usada na view pergunta.ejs
+                    respostas: respostas
+                }) 
+            })
         }else{ // pergunta ñ encontrada 
             res.redirect('/') // redireciona p/ pág.principal
         }
@@ -90,6 +97,7 @@ app.post('/responder',(req,res) => {
     Resposta.create({
         corpo: corpo,
         perguntaId: perguntaId
+
     }).then(() => {  //
         res.render('respondida',{
             perguntaId:perguntaId

@@ -13,8 +13,18 @@
             <input type="hidden" name="pergunta" value="<%= perguntaSelec1.id %>">
             <button type="submit" class="btn btn-primary">Responder</button>
         </form>
-
-        <% .forEach()  %>
+        <hr>
+        <h3>Respostas</h3>
+        <hr>
+        <% respostas.forEach((resposta =>{ %>
+            <br>
+           <div class="card">
+            <br>
+                <div class="card-body">
+                    <p> <%= resposta.corpo %> </p>
+                </div>
+           </div>
+        <%})) %>
         
     </div>
 
