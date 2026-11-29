@@ -70,8 +70,8 @@ app.get("/pergunta/:id", (req, res) => {
     Pergunta.findOne({   // findOne(busca um dado do banco(pergunta))
         where: { id: id }, // onde id do params == id da pergunta do banco
     }).then(perguntaSelec => { // variavel criada p/ armazenar a pegunta do id informado
-        if(perguntaSelec != undefined) { // achou pergunta
-           
+        if(perguntaSelec != undefined) { // achou pergunta      
+                 
             Resposta.findAll({
                 where: {perguntaId: perguntaSelec.id}, // id da resposta igual o id da pagina  
                 order:[['id','desc']]
