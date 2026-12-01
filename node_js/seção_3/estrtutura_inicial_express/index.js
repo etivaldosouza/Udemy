@@ -59,8 +59,6 @@ app.get('/canal/youtube',function(req,res){
 
 */
 
-
-
 // ex_1
 app.get('/ola/:nome',function(req,res){
     res.send(req.params.nome)
@@ -113,8 +111,6 @@ app.listen(4000,function(erro){
     }
 })
 
-
- 
 
 /*
 
